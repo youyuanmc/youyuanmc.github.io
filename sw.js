@@ -1,4 +1,4 @@
-const UPS=["https://furthermore-alabama-precise-voip.trycloudflare.com", "https://b4f0ff2e9f8fa79b-101-126-53-222.serveousercontent.com"];
+const UPS=["https://licensed-region-kijiji-assumed.trycloudflare.com", "https://furthermore-alabama-precise-voip.trycloudflare.com", "https://b4f0ff2e9f8fa79b-101-126-53-222.serveousercontent.com"];
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",function(e){
