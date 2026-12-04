@@ -1,0 +1,3 @@
+/api/*  https://b4f0ff2e9f8fa79b-101-126-53-222.serveousercontent.com/api/:splat  200!
+/hubs/*  https://b4f0ff2e9f8fa79b-101-126-53-222.serveousercontent.com/hubs/:splat  200!
+/*  /index.html  200

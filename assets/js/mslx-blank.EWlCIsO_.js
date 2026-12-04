@@ -1,0 +1,1 @@
+import{_ as o}from"./mslx-entry.PodAp7jy.js";import{i as t,o as r,b as c,m as s}from"./mslx-core.CzW6zkg1.js";import"./mslx-libs-editor.DPaVv5_g.js";import"./mslx-libs.BQlQvt1y.js";const n={},a={class:"tdesign-wrapper"};function _(i,p){const e=t("router-view");return r(),c("div",a,[s(e)])}const u=o(n,[["render",_],["__scopeId","data-v-d2d85c5e"]]);export{u as default};

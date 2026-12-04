@@ -1,0 +1,1 @@
+import{d as e,o,b as r}from"./mslx-core.CzW6zkg1.js";import{_ as t}from"./mslx-entry.PodAp7jy.js";import"./mslx-libs.BQlQvt1y.js";import"./mslx-libs-editor.DPaVv5_g.js";const n=e({name:"FrameBlank"});function a(s,c,m,p,i,_){return o(),r("div")}const u=t(n,[["render",a]]);export{u as default};

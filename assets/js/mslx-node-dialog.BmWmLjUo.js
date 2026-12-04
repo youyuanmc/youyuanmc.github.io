@@ -1,0 +1,1 @@
+import{i}from"./mslx-entry.PodAp7jy.js";import{b4 as e,M as c}from"./mslx-core.CzW6zkg1.js";function m(o){const a=i(),r=window.location.pathname+window.location.search,n=e.confirm({...o,onConfirm:(...t)=>{if(i()!==a||window.location.pathname+window.location.search!==r){n.destroy(),c.warning("页面目标已变化，请在当前页面重新操作");return}return o.onConfirm?.(...t)}});return n}export{m as c};
