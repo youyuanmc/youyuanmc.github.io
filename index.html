@@ -5,6 +5,9 @@
 (function(){
   var T="https://licensed-region-kijiji-assumed.trycloudflare.com";
   try{
+    localStorage.setItem("remembered_url", T);
+  }catch(e){}
+  try{
     var WS=window.WebSocket;
     function WSP(u,p){
       if(typeof u==="string" && u.charAt(0)==="/") u=T.replace(/^http/,"ws")+u;
