@@ -3,12 +3,37 @@
   <head>
 <script>
 (function(){
-  var T="https://licensed-region-kijiji-assumed.trycloudflare.com";
+  var UPS=["https://syfui-180-184-45-95.run.pinggy-free.link", "https://licensed-region-kijiji-assumed.trycloudflare.com"];
+  var KEY="remembered_url";
+  function setv(u){ try{ localStorage.setItem(KEY,u); }catch(e){} }
+  function probe(u){
+    return new Promise(function(res){
+      var done=false,c=null,t=setTimeout(function(){ if(!done){done=true; try{c.abort()}catch(e){} res(false);} },6000);
+      try{
+        c=new AbortController();
+        fetch(u+"/api/ping?t="+Date.now(),{cache:"no-store",signal:c.signal}).then(function(r){return r.text()}).then(function(x){
+          if(!done){done=true;clearTimeout(t);res(x.indexOf("pong")>=0);}
+        }).catch(function(){ if(!done){done=true;clearTimeout(t);res(false);} });
+      }catch(e){ if(!done){done=true;clearTimeout(t);res(false);} }
+    });
+  }
+  (async function(){
+    var cur="";
+    try{ cur=localStorage.getItem(KEY)||""; }catch(e){}
+    if(cur && await probe(cur)) return;
+    for(var i=0;i<UPS.length;i++){
+      if(UPS[i]===cur) continue;
+      if(await probe(UPS[i])){
+        setv(UPS[i]);
+        var flag="mslx-sw-"+i;
+        if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); location.reload(); }
+        return;
+      }
+    }
+    if(!cur) setv(UPS[0]);
+  })();
   try{
-    localStorage.setItem("remembered_url", T);
-  }catch(e){}
-  try{
-    var WS=window.WebSocket;
+    var T=UPS[0], WS=window.WebSocket;
     function WSP(u,p){
       if(typeof u==="string" && u.charAt(0)==="/") u=T.replace(/^http/,"ws")+u;
       return p? new WS(u,p) : new WS(u);
@@ -18,14 +43,7 @@
     window.WebSocket=WSP;
   }catch(e){}
   if("serviceWorker" in navigator){
-    navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(function(){
-      return navigator.serviceWorker.ready;
-    }).then(function(){
-      if(!sessionStorage.getItem("mslx-sw-r")){
-        sessionStorage.setItem("mslx-sw-r","1");
-        location.reload();
-      }
-    }).catch(function(){});
+    navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});
   }
 })();
 </script>
