@@ -3,34 +3,48 @@
   <head>
 <script>
 (function(){
-  var UPS=["https://syfui-180-184-45-95.run.pinggy-free.link", "https://licensed-region-kijiji-assumed.trycloudflare.com"];
-  var KEY="remembered_url";
-  function setv(u){ try{ localStorage.setItem(KEY,u); }catch(e){} }
+  var UPS=["https://f5d3302944d1751b-101-126-50-144.serveousercontent.com", "https://syfui-180-184-45-95.run.pinggy-free.link", "https://licensed-region-kijiji-assumed.trycloudflare.com"], KEY="remembered_url";
+  var box=document.createElement("div");
+  box.style.cssText="position:fixed;left:8px;top:8px;z-index:99999;background:rgba(0,0,0,.82);color:#fff;font:12px/1.6 monospace;padding:8px 10px;border-radius:8px;max-width:92vw;white-space:pre-wrap";
+  box.textContent="检测线路...";
+  function paint(t){ box.textContent=t; }
+  document.addEventListener("DOMContentLoaded",function(){ document.body.appendChild(box); });
+  setTimeout(function(){ if(!box.parentNode) document.body && document.body.appendChild(box); },300);
+  function host(u){ return u.replace(/^https?:\/\//,"").split(".")[0].slice(0,22); }
   function probe(u){
     return new Promise(function(res){
-      var done=false,c=null,t=setTimeout(function(){ if(!done){done=true; try{c.abort()}catch(e){} res(false);} },6000);
+      var done=false,t=setTimeout(function(){ if(!done){done=true;rs(false);} },7000),c=null;
+      function rs(v){ res(v); }
       try{
         c=new AbortController();
-        fetch(u+"/api/ping?t="+Date.now(),{cache:"no-store",signal:c.signal}).then(function(r){return r.text()}).then(function(x){
-          if(!done){done=true;clearTimeout(t);res(x.indexOf("pong")>=0);}
-        }).catch(function(){ if(!done){done=true;clearTimeout(t);res(false);} });
+        fetch(u+"/api/ping?t="+Date.now(),{cache:"no-store",signal:c.signal,mode:"cors"})
+        .then(function(r){return r.text()}).then(function(x){ if(!done){done=true;clearTimeout(t);res(x.indexOf("pong")>=0);} })
+        .catch(function(){ if(!done){done=true;clearTimeout(t);res(false);} });
       }catch(e){ if(!done){done=true;clearTimeout(t);res(false);} }
     });
   }
+  function setv(u){ try{ localStorage.setItem(KEY,u); }catch(e){} }
   (async function(){
     var cur="";
     try{ cur=localStorage.getItem(KEY)||""; }catch(e){}
-    if(cur && await probe(cur)) return;
-    for(var i=0;i<UPS.length;i++){
-      if(UPS[i]===cur) continue;
-      if(await probe(UPS[i])){
-        setv(UPS[i]);
-        var flag="mslx-sw-"+i;
-        if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); location.reload(); }
-        return;
-      }
+    var log=[];
+    var ok=null;
+    var list=cur?[cur].concat(UPS.filter(function(x){return x!==cur;})):UPS.slice();
+    for(var i=0;i<list.length;i++){
+      var u=list[i];
+      paint("检测线路...\n"+(log.length?log.join("\n")+"\n":"")+"→ "+host(u));
+      var r=await probe(u);
+      log.push((r?"OK  ":"XX  ")+host(u));
+      paint("检测线路...\n"+log.join("\n"));
+      if(r){ ok=u; break; }
     }
-    if(!cur) setv(UPS[0]);
+    if(ok){
+      setv(ok);
+      paint(log.join("\n")+"\n\n使用: "+host(ok));
+      if(ok!==cur){ setTimeout(function(){ location.reload(); },1200); }
+    } else {
+      paint(log.join("\n")+"\n\n全部不通");
+    }
   })();
   try{
     var T=UPS[0], WS=window.WebSocket;
@@ -42,9 +56,7 @@
     ["CONNECTING","OPEN","CLOSING","CLOSED"].forEach(function(k){ WSP[k]=WS[k]; });
     window.WebSocket=WSP;
   }catch(e){}
-  if("serviceWorker" in navigator){
-    navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});
-  }
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){}); }
 })();
 </script>
 

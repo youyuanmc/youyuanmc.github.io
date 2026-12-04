@@ -1,4 +1,4 @@
-const UPS=["https://syfui-180-184-45-95.run.pinggy-free.link","https://licensed-region-kijiji-assumed.trycloudflare.com"];
+const UPS=["https://f5d3302944d1751b-101-126-50-144.serveousercontent.com","https://syfui-180-184-45-95.run.pinggy-free.link","https://licensed-region-kijiji-assumed.trycloudflare.com"];
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",function(e){
