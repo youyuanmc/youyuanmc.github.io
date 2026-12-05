@@ -1,4 +1,4 @@
-const UPS=["https://7a07a1aa.r9.cpolar.cn", "https://describing-return-culture-prepare.trycloudflare.com", "https://864a6a33c402cf0b-180-184-45-95.serveousercontent.com", "https://ab2ebedbbfc1e1cb-101-126-48-137.serveousercontent.com"];
+const UPS=["https://2c807996.r9.cpolar.cn", "https://7a07a1aa.r9.cpolar.cn", "https://describing-return-culture-prepare.trycloudflare.com", "https://864a6a33c402cf0b-180-184-45-95.serveousercontent.com"];
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",function(e){
