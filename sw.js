@@ -1,4 +1,4 @@
-const UPS=["https://36b87bcd.r9.cpolar.cn", "https://4fea8ea4.r9.cpolar.cn", "https://2c807996.r9.cpolar.cn", "https://7a07a1aa.r9.cpolar.cn"];
+const UPS=["https://15e35f33.r9.cpolar.cn", "https://36b87bcd.r9.cpolar.cn", "https://4fea8ea4.r9.cpolar.cn", "https://2c807996.r9.cpolar.cn"];
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",function(e){
