@@ -1,4 +1,4 @@
-const UPS=["https://c1eda63febac9818-101-126-50-144.serveousercontent.com", "https://alumni-pill-boost-protocols.trycloudflare.com", "https://ali-confirmed-occasionally-icq.trycloudflare.com", "https://22595d55.r9.cpolar.cn"];
+const UPS=["https://3292e5016236c435-180-184-45-21.serveousercontent.com", "https://c1eda63febac9818-101-126-50-144.serveousercontent.com", "https://alumni-pill-boost-protocols.trycloudflare.com", "https://ali-confirmed-occasionally-icq.trycloudflare.com"];
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",function(e){
