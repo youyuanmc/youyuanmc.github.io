@@ -1,4 +1,4 @@
-const UPS=["https://euros-miami-finance-whole.trycloudflare.com", "https://entitled-plains-consider-collection.trycloudflare.com", "https://3292e5016236c435-180-184-45-21.serveousercontent.com", "https://c1eda63febac9818-101-126-50-144.serveousercontent.com"];
+const UPS=["https://9377b67c3030e374-180-184-45-100.serveousercontent.com", "https://euros-miami-finance-whole.trycloudflare.com", "https://entitled-plains-consider-collection.trycloudflare.com", "https://3292e5016236c435-180-184-45-21.serveousercontent.com"];
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",function(e){
